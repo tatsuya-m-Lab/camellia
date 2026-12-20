@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>椿百花（つばきひゃっか） - 日本の椿図鑑・名所ガイド</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Shippori Mincho / Noto Serif JP / Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#faf8f5',
+            'washi-dark': '#f1ede4',
+            ink: '#26221e',
+            'ink-muted': '#635c54',
+            crimson: '#9e2a2b',
+            'crimson-deep': '#781d1e',
+            'crimson-soft': '#f5e2e2',
+            moss: '#3a5a40',
+            'moss-light': '#e6ede7',
+            gold: '#b08d57',
+            'gold-light': '#f5efe3',
+          },
+          fontFamily: {
+            serif: ['"Shippori Mincho"', '"Noto Serif JP"', 'serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #faf8f5;
+      color: #26221e;
+      font-family: 'Noto Sans JP', sans-serif;
+      /* 繊細な和紙風ドットテクスチャ */
+      background-image:
+        radial-gradient(rgba(158, 42, 43, 0.025) 1px, transparent 0),
+        radial-gradient(rgba(58, 90, 64, 0.025) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+    .vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+    .tsubaki-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .tsubaki-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(38, 34, 30, 0.14);
+      border-color: rgba(158, 42, 43, 0.35);
+    }
+    .tsubaki-card:hover .flower-svg {
+      transform: scale(1.06) rotate(2deg);
+    }
+    .flower-svg {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .filter-chip {
+      transition: all 0.2s ease;
+    }
+    .filter-chip.active {
+      background-color: #9e2a2b;
+      color: #ffffff;
+      border-color: #9e2a2b;
+      box-shadow: 0 2px 8px rgba(158, 42, 43, 0.25);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate {
+      animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1ede4; }
+    ::-webkit-scrollbar-thumb { background: #c7beb2; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9e2a2b; }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson-soft selection:text-crimson-deep">
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-40 bg-washi/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full bg-crimson flex items-center justify-center shadow-sm group-hover:bg-crimson-deep transition">
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C9.5 2 8 4 8 6c-2 0-4 1.5-4 4 0 2 1.2 3.4 2.8 4-.4 1.8.4 3.8 2.2 4.6 1 .5 2.1.5 3 .1.9.4 2 .4 3-.1 1.8-.8 2.6-2.8 2.2-4.6 1.6-.6 2.8-2 2.8-4 0-2.5-2-4-4-4 0-2-1.5-4-4-4zm0 7a2 2 0 110 4 2 2 0 010-4z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-xl font-bold tracking-[0.18em] text-ink">椿百花</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] text-ink-muted tracking-widest">TSUBAKI HYAKKA</span>
+        </div>
+      </a>
+      <nav class="flex items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium text-ink-muted">
+        <a href="#catalog" class="hover:text-crimson transition">椿図鑑</a>
+        <a href="#spots" class="hover:text-crimson transition">名所ガイド</a>
+        <a href="#knowledge" class="hover:text-crimson transition">基礎知識</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-washi-dark/70 via-washi to-washi border-b border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+        <div class="max-w-2xl text-center md:text-left">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-moss-light text-moss text-xs font-medium tracking-widest mb-4">
+            和モダン Web 椿図鑑・名所ガイド
+          </span>
+          <h1 class="font-serif text-4xl sm:text-6xl font-bold tracking-[0.16em] text-ink mb-4">
+            椿百花
+          </h1>
+          <p class="font-serif text-base sm:text-xl text-crimson tracking-widest mb-5">
+            凛と咲く名花・希少種の由来と、全国の名所を巡る
+          </p>
+          <p class="text-ink-muted leading-relaxed text-sm sm:text-base mb-8">
+            「隠れ磯」や「玉之浦」「金花茶」「参平椿」などの希少・原種から、茶花に愛される侘助系・肥後椿、比較用の山茶花まで<strong>全28品種</strong>を収録。すべての品種にカスタムSVGイラスト、名前の由来、<strong>画像検索リンク（Google / Wikimedia）</strong>、そして見られる名所の<strong>Googleマップリンク</strong>を備えています。
+          </p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+            <a href="#catalog" class="px-7 py-3 rounded-full bg-crimson text-white font-medium text-sm tracking-wider hover:bg-crimson-deep transition shadow-md shadow-crimson/20">
+              28品種の図鑑を開く
+            </a>
+            <a href="#spots" class="px-7 py-3 rounded-full bg-white text-ink border border-stone-300 font-medium text-sm tracking-wider hover:border-moss hover:text-moss transition">
+              全国の名所ガイド
+            </a>
+          </div>
+        </div>
+
+        <!-- ヒーロー右側装飾 -->
+        <div class="hidden md:flex items-center gap-6 bg-white/90 backdrop-blur-sm p-7 rounded-2xl border border-stone-200 shadow-lg">
+          <div class="w-40 h-40 flex items-center justify-center" id="hero-flower-preview"></div>
+          <div class="vertical-text font-serif text-sm tracking-[0.35em] text-ink-muted h-40 leading-loose">
+            雪の朝　凛とひとひら　紅の艶
+          </div>
+        </div>
+      </div>
+
+      <!-- クイック統計 -->
+      <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-stone-200/80 text-center">
+        <div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-crimson">28<span class="text-base font-normal ml-0.5">種</span></div>
+          <div class="text-[11px] sm:text-xs text-ink-muted mt-1">収録品種数（山茶花比較含む）</div>
+        </div>
+        <div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-gold">多数</div>
+          <div class="text-[11px] sm:text-xs text-ink-muted mt-1">希少・珍花・原種（隠れ磯・金花茶等）</div>
+        </div>
+        <div>
+          <div class="font-serif text-2xl sm:text-3xl font-bold text-moss">9<span class="text-base font-normal ml-0.5">ヶ所</span></div>
+          <div class="text-[11px] sm:text-xs text-ink-muted mt-1">全国名所ガイド（マップ直結）</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 図鑑カタログセクション -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <div class="text-center mb-10">
+      <span class="text-xs font-medium tracking-[0.25em] text-crimson uppercase">Catalog</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-2 mb-3">椿の図鑑（全28種）</h2>
+      <p class="text-ink-muted text-sm sm:text-base max-w-2xl mx-auto">
+        キーワード検索や、系統/レア度・花色・開花期のフィルターで自由に絞り込めます。
+      </p>
+    </div>
+
+    <!-- 検索・多機能フィルター -->
+    <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-5 sm:p-6 mb-10">
+      <div class="relative mb-5">
+        <svg class="w-5 h-5 text-stone-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="品種名・ふりがな・由来・名所（例：隠れ磯、金花茶、玉之浦、五島、萩、肥後）..."
+          class="w-full pl-12 pr-20 py-3 rounded-xl bg-washi border border-stone-200 text-sm text-ink placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-crimson/30 focus:border-crimson transition"
+        />
+        <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs px-2.5 py-1 rounded-lg bg-stone-200 text-ink-muted hover:bg-stone-300 transition">
+          クリア
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <!-- 系統・レア度 -->
+        <div>
+          <div class="text-xs font-semibold text-ink-muted tracking-wider mb-2 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-gold"></span> 系統 / レア度
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="groupFilters">
+            <button data-value="すべて" class="filter-chip active px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">すべて</button>
+            <button data-value="定番・名花" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">定番・名花</button>
+            <button data-value="希少・珍花・原種" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">希少・珍花・原種</button>
+            <button data-value="ワビスケ系" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">ワビスケ系</button>
+            <button data-value="絞り・覆輪" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">絞り・覆輪</button>
+            <button data-value="肥後椿・唐子" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">肥後椿・唐子</button>
+            <button data-value="サザンカ比較" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">サザンカ比較</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 花色 -->
+          <div>
+            <div class="text-xs font-semibold text-ink-muted tracking-wider mb-2 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-crimson"></span> 花色
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="colorFilters">
+              <button data-value="すべて" class="filter-chip active px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">すべて</button>
+              <button data-value="赤・紅" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">赤・紅</button>
+              <button data-value="白" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">白</button>
+              <button data-value="桃" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">桃</button>
+              <button data-value="絞り・覆輪" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">絞り・覆輪</button>
+              <button data-value="黄" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">黄</button>
+              <button data-value="濃紅・黒" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">濃紅・黒</button>
+            </div>
+          </div>
+
+          <!-- 開花期 -->
+          <div>
+            <div class="text-xs font-semibold text-ink-muted tracking-wider mb-2 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-moss"></span> 開花期
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="seasonFilters">
+              <button data-value="すべて" class="filter-chip active px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">すべて</button>
+              <button data-value="早咲き" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">早咲き</button>
+              <button data-value="中咲き" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">中咲き</button>
+              <button data-value="遅咲き" class="filter-chip px-3 py-1.5 rounded-full text-xs border border-stone-200 bg-washi text-ink">遅咲き</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-ink-muted">
+        <span id="resultCount">28 品種を表示中</span>
+        <button id="resetAllBtn" class="text-crimson hover:underline font-medium">すべての条件をリセット</button>
+      </div>
+    </div>
+
+    <!-- カードグリッド -->
+    <div id="tsubakiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- JSで描画 -->
+    </div>
+
+    <!-- 該当なし -->
+    <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-dashed border-stone-300">
+      <p class="font-serif text-lg text-ink mb-2">該当する椿が見つかりませんでした</p>
+      <p class="text-sm text-ink-muted mb-5">検索キーワードや絞り込み条件を変えてお試しください。</p>
+      <button onclick="resetAllFilters()" class="px-5 py-2 rounded-full bg-crimson text-white text-sm hover:bg-crimson-deep transition">
+        28品種すべて表示する
+      </button>
+    </div>
+  </main>
+
+  <!-- 全国の名所ガイド -->
+  <section id="spots" class="bg-washi-dark/60 border-y border-stone-200/80 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-medium tracking-[0.25em] text-moss uppercase">Famous Spots</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-2 mb-3">全国の名所ガイド（9ヶ所）</h2>
+        <p class="text-ink-muted text-sm sm:text-base max-w-2xl mx-auto">
+          日本各地を代表する椿の群生林・名園・植物園です。各カードのボタンからGoogleマップを開き、場所やアクセスを確認できます。
+        </p>
+      </div>
+
+      <div id="spotsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JSで描画 -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 椿の基礎知識（タブ解説） -->
+  <section id="knowledge" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="text-center mb-10">
+      <span class="text-xs font-medium tracking-[0.25em] text-gold uppercase">Knowledge</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-2 mb-3">椿の基礎知識</h2>
+      <p class="text-ink-muted text-sm sm:text-base">
+        サザンカとの見分け方、しべ（雄しべ）と花形の基礎、そして日本の歴史・文化を紐解きます。
+      </p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+      <button onclick="switchTab('diff')" id="tab-diff" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-crimson text-white shadow-sm transition">
+        1. 椿とサザンカの見分け方
+      </button>
+      <button onclick="switchTab('stamen')" id="tab-stamen" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white text-ink border border-stone-200 hover:border-crimson transition">
+        2. しべ（雄しべ）と花形の基礎
+      </button>
+      <button onclick="switchTab('history')" id="tab-history" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white text-ink border border-stone-200 hover:border-crimson transition">
+        3. 歴史と文化
+      </button>
+    </div>
+
+    <!-- タブ1：椿とサザンカ -->
+    <div id="panel-diff" class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-washi-dark text-ink font-serif">
+            <tr>
+              <th class="px-6 py-4 font-bold">見分けのポイント</th>
+              <th class="px-6 py-4 font-bold text-crimson">椿（ツバキ）</th>
+              <th class="px-6 py-4 font-bold text-moss">山茶花（サザンカ）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100">
+            <tr class="hover:bg-washi/60 transition">
+              <td class="px-6 py-4 font-medium">散り方</td>
+              <td class="px-6 py-4 text-ink-muted"><strong>花首からポトリ</strong>と丸ごと落ちる（五色八重散椿など例外あり）</td>
+              <td class="px-6 py-4 text-ink-muted">花びらが<strong>一枚ずつハラハラ</strong>と散る</td>
+            </tr>
+            <tr class="hover:bg-washi/60 transition">
+              <td class="px-6 py-4 font-medium">葉の縁・質感</td>
+              <td class="px-6 py-4 text-ink-muted">大きく厚みと強い光沢があり、ギザギザ（鋸歯）が浅い</td>
+              <td class="px-6 py-4 text-ink-muted">やや小ぶりで薄く、ギザギザがはっきりしている</td>
+            </tr>
+            <tr class="hover:bg-washi/60 transition">
+              <td class="px-6 py-4 font-medium">開花期</td>
+              <td class="px-6 py-4 text-ink-muted">主に<strong>12月〜4月</strong>（冬〜春）</td>
+              <td class="px-6 py-4 text-ink-muted">主に<strong>10月〜12月</strong>（秋〜初冬）</td>
+            </tr>
+            <tr class="hover:bg-washi/60 transition">
+              <td class="px-6 py-4 font-medium">雄しべの形</td>
+              <td class="px-6 py-4 text-ink-muted">下半分が合着し<strong>筒状（茶筅状）</strong>にまとまる</td>
+              <td class="px-6 py-4 text-ink-muted">根元が合着せず、<strong>放射状に広がる</strong></td>
+            </tr>
+            <tr class="hover:bg-washi/60 transition">
+              <td class="px-6 py-4 font-medium">香り</td>
+              <td class="px-6 py-4 text-ink-muted">ほとんど無香</td>
+              <td class="px-6 py-4 text-ink-muted">ほのかに甘い香りがある</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- タブ2：しべと花形の基礎 -->
+    <div id="panel-stamen" class="hidden bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-4 rounded-xl bg-washi border border-stone-200/80">
+          <h3 class="font-serif font-bold text-crimson mb-1.5">筒しべ（つつしべ）</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">ヤブツバキ系に多い最も基本的な形。雄しべの花糸が下半分で筒状に合着し、端正で凛とした印象を与えます。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-washi border border-stone-200/80">
+          <h3 class="font-serif font-bold text-crimson mb-1.5">ラッパしべ</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">筒しべの先端がラッパのようにやや外へ広がる形。花の正面から見たときに華やかさがあります。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-washi border border-stone-200/80">
+          <h3 class="font-serif font-bold text-crimson mb-1.5">割りしべ（わりしべ）</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">雄しべがいくつかの束に分かれて開く形。八重咲きや大輪の園芸品種によく見られます。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-washi border border-stone-200/80">
+          <h3 class="font-serif font-bold text-gold mb-1.5">梅芯（うめしん）</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">肥後椿に代表される特徴的なしべ。雄しべが100本以上と極めて多く、梅の花のように放射状に大きく開きます。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-washi border border-stone-200/80">
+          <h3 class="font-serif font-bold text-moss mb-1.5">唐子咲き（からこざき）</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">外弁の内側で、雄しべが小さな花弁（唐子弁）に変化して密集する形。卜伴や日光（紅唐子）が代表です。</p>
+        </div>
+        <div class="p-4 rounded-xl bg-washi border border-stone-200/80">
+          <h3 class="font-serif font-bold text-moss mb-1.5">獅子咲き / 千重咲き</h3>
+          <p class="text-xs text-ink-muted leading-relaxed">獅子咲きは花弁としべが混じり合って盛り上がります（荒獅子）。千重咲きは花弁が整然と重なりしべが隠れます（乙女椿）。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- タブ3：歴史と文化 -->
+    <div id="panel-history" class="hidden bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="p-5 rounded-xl bg-washi border-l-4 border-crimson">
+        <h3 class="font-serif font-bold text-lg text-ink mb-2">茶花としての椿と「侘び寂び」</h3>
+        <p class="text-sm text-ink-muted leading-relaxed">安土桃山時代から江戸時代にかけて、茶の湯の発展とともに冬の茶室を彩る「茶花の女王」として椿が愛されました。特に小輪で開ききらない白侘助や太郎冠者、白玉などは一輪生けるだけで静寂と品格を生む名花として尊ばれています。</p>
+      </div>
+      <div class="p-5 rounded-xl bg-washi border-l-4 border-gold">
+        <h3 class="font-serif font-bold text-lg text-ink mb-2">肥後椿（ひごつばき）と武士の園芸</h3>
+        <p class="text-sm text-ink-muted leading-relaxed">江戸時代の肥後藩（熊本）では、武士のたしなみとして「肥後六花」の一つである肥後椿が門外不出で改良されました。一重平咲きで大輪、梅芯と呼ばれる放射状の雄しべを持つ堂々たる花姿が特徴です。</p>
+      </div>
+      <div class="p-5 rounded-xl bg-washi border-l-4 border-moss">
+        <h3 class="font-serif font-bold text-lg text-ink mb-2">五島列島の原種と、日本から世界へ</h3>
+        <p class="text-sm text-ink-muted leading-relaxed">長崎県・五島列島をはじめ日本各地に自生するヤブツバキは、17〜18世紀に長崎・出島からヨーロッパへ渡り「カメリア（Camellia）」として大流行しました。1947年には五島・玉之浦で紅に白覆輪の「玉之浦」が発見され、世界中の育種家に新たな衝撃を与えました。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="bg-ink text-stone-300 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <div class="font-serif text-lg font-bold tracking-[0.2em] text-white">椿百花</div>
+        <p class="text-xs text-stone-400 mt-1">日本の椿図鑑・名所ガイド（全28品種収録）</p>
+      </div>
+      <div class="text-xs text-stone-400 text-center sm:text-right">
+        <p>※ 外部リンク（Google画像検索 / Wikimedia Commons / Googleマップ）は新しいタブで開きます。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 詳細モーダル -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-washi rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 modal-animate relative">
+      <button onclick="closeModal()" aria-label="閉じる" class="sticky top-4 float-right mr-4 mt-4 z-10 w-10 h-10 rounded-full bg-white/95 border border-stone-200 flex items-center justify-center text-ink hover:bg-crimson hover:text-white hover:border-crimson transition shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="modalContent" class="p-6 sm:p-8 clear-both"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==============================
+    // 外部リンク生成ヘルパー
+    // ==============================
+    const getGoogleMapsUrl = (query) =>
+      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    const getWikimediaUrl = (query) =>
+      `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(query)}&title=Special:MediaSearch&type=image`;
+    const getGoogleImageUrl = (name) =>
+      `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(name + ' 椿 花')}`;
+
+    // ==============================
+    // 28品種データベース
+    // ==============================
+    const tsubakiData = [
+      {
+        id: 'kakureiso',
+        name: '隠れ磯',
+        kana: 'かくれいそ',
+        scientific: "Camellia japonica 'Kakure-iso'",
+        wikiQuery: 'Camellia japonica Kakure-iso',
+        rarity: '希少・珍花',
+        category: 'ヤブツバキ系・江戸古種',
+        groups: ['希少・珍花・原種', '絞り・覆輪'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '白地に紅の縦絞り',
+        shape: '一重・抱え咲き（小〜中輪）',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'shibori',
+        stamenType: 'tube',
+        primaryColor: '#faf8f5',
+        secondaryColor: '#9e2a2b',
+        origin: '波が寄せては返す「隠れ磯（満潮で隠れる岩礁）」に打ち寄せる白い波しぶきと紅の情景になぞらえて名付けられたと伝わる、趣深い江戸古種・珍花です。',
+        features: '白〜淡桃色の地に濃紅の鮮やかな縦絞りや吹きかけ絞りが入り、端正な小〜中輪の抱え咲きを見せます。しべはまとまりのある筒しべ。同じ木でも一輪ごとに絞りの表情が変わる希少な名花です。',
+        history: '江戸時代後期から明治にかけての古文献や肥後椿・江戸椿の系譜でも語られる古典品種。流通量が少なく、各地の椿園や古刹で大切に保存されています。',
+        spots: ['石川県野々市市 ののいち椿館', '東京都 伊豆大島 都立大島公園', '福岡県久留米市 世界のつばき館']
+      },
+      {
+        id: 'yabutsubaki',
+        name: 'ヤブツバキ（藪椿）',
+        kana: 'やぶつばき',
+        scientific: 'Camellia japonica',
+        wikiQuery: 'Camellia japonica yabutsubaki',
+        rarity: '原種・幻の椿',
+        category: 'ヤブツバキ系',
+        groups: ['定番・名花', '希少・珍花・原種'],
+        colorFilter: '赤・紅',
+        colorLabel: '鮮紅・深紅',
+        shape: '一重・筒〜抱え咲き',
+        season: '中咲き',
+        seasonDetail: '2月〜4月（暖地12月〜）',
+        svgType: 'single',
+        stamenType: 'tube',
+        primaryColor: '#9e2a2b',
+        secondaryColor: '#781d1e',
+        origin: '山野の「藪」に自生する原種であることに由来。和名の「ツバキ」は艶のある葉（艶葉木・つやばき）や厚い葉（厚葉木）から転じたとされます。',
+        features: '艶やかな濃緑の葉と、凛とした紅色の5弁花に整った黄色の筒しべが美しい日本の原種。椿油の原料としても古くから生活を支えてきました。',
+        history: '万葉集にも数多く詠まれた日本最古からの自生種。世界中の園芸椿の最も重要な親として知られています。',
+        spots: ['山口県萩市 笠山椿群生林', '東京都 伊豆大島 都立大島公園', '長崎県五島市 玉之浦']
+      },
+      {
+        id: 'yukitsubaki',
+        name: 'ユキツバキ（雪椿）',
+        kana: 'ゆきつばき',
+        scientific: 'Camellia rusticana',
+        wikiQuery: 'Camellia rusticana',
+        rarity: '原種・幻の椿',
+        category: 'ユキツバキ系',
+        groups: ['定番・名花', '希少・珍花・原種'],
+        colorFilter: '赤・紅',
+        colorLabel: '鮮紅',
+        shape: '一重・平咲き',
+        season: '遅咲き',
+        seasonDetail: '4月〜5月',
+        svgType: 'single',
+        stamenType: 'flare',
+        primaryColor: '#c43b3d',
+        secondaryColor: '#942123',
+        origin: '日本海側の豪雪地帯に自生し、深い雪の下で冬を越す強さから「雪椿」と名付けられました。新潟県の県花です。',
+        features: '雪の重みでしなる柔らかな枝を持ち、雪解けとともに大きく平らに開きます。雄しべが放射状に開く（割り・ラッパしべ系）のが特徴です。',
+        history: '昭和22年に新種として学名が発表され、ヤブツバキと並んで多くの園芸品種（ユキツバキ系）の親となりました。',
+        spots: ['新潟県加茂市 加茂山公園（雪椿の里）', '新潟県阿賀町 ゆきつばき園', '石川県野々市市 ののいち椿館']
+      },
+      {
+        id: 'tarokaja',
+        name: '太郎冠者（有楽）',
+        kana: 'たろうかじゃ（うらく）',
+        scientific: "Camellia wabisuke 'Uraku'",
+        wikiQuery: 'Camellia wabisuke Uraku',
+        rarity: '定番・名花',
+        category: 'ワビスケ系',
+        groups: ['定番・名花', 'ワビスケ系'],
+        colorFilter: '桃',
+        colorLabel: '淡桃（青みあり）',
+        shape: '一重・猪口咲き',
+        season: '早咲き',
+        seasonDetail: '11月〜3月',
+        svgType: 'choko',
+        stamenType: 'tube',
+        primaryColor: '#dfa1ae',
+        secondaryColor: '#b87181',
+        origin: '狂言の代表的登場人物「太郎冠者」にちなみ椿の筆頭であることを示します。別名「有楽」は茶人・織田有楽斎が愛したことに由来。',
+        features: 'わずかに青みを帯びた淡桃色のお猪口咲き。冬枯れの時期に咲く姿は侘び寂びを象徴する茶花の名品です。',
+        history: '安土桃山時代から伝わる代表的な古花で、織田有楽斎ゆかりの有楽苑をはじめ名刹で大切に受け継がれています。',
+        spots: ['愛知県犬山市 有楽苑', '京都府京都市 大徳寺総見院', '三重県鈴鹿市 椿大神社']
+      },
+      {
+        id: 'tamanoura',
+        name: '玉之浦',
+        kana: 'たまのうら',
+        scientific: "Camellia japonica 'Tama-no-ura'",
+        wikiQuery: 'Camellia Tama no ura',
+        rarity: '希少・珍花',
+        category: 'ヤブツバキ系',
+        groups: ['希少・珍花・原種', '絞り・覆輪'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '鮮紅に白覆輪',
+        shape: '一重・筒〜ラッパ咲き',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'fukurin',
+        stamenType: 'flare',
+        primaryColor: '#a82628',
+        secondaryColor: '#faf8f5',
+        origin: '1947年、長崎県五島列島・福江島の「玉之浦」の山中で偶然発見された突然変異株であることから地名が付けられました。',
+        features: '鮮やかな紅色の花弁を純白の覆輪（縁取り）が彩る「幻の椿」。端正な筒〜ラッパしべと美しい対比を見せます。',
+        history: '一時は原木が枯死しかけましたが、接ぎ木による懸命の保存活動で復活し、世界中の椿愛好家を魅了する名花となりました。',
+        spots: ['長崎県五島市 玉之浦椿の里', '山口県萩市 笠山椿群生林', '東京都 伊豆大島 都立大島公園']
+      },
+      {
+        id: 'wabisuke',
+        name: '侘助（白侘助 / 胡蝶侘助）',
+        kana: 'わびすけ',
+        scientific: 'Camellia wabisuke',
+        wikiQuery: 'Camellia wabisuke',
+        rarity: '定番・名花',
+        category: 'ワビスケ系',
+        groups: ['定番・名花', 'ワビスケ系'],
+        colorFilter: '白',
+        colorLabel: '純白（胡蝶は紅白斑）',
+        shape: '一重・猪口咲き',
+        season: '早咲き',
+        seasonDetail: '11月〜3月',
+        svgType: 'choko',
+        stamenType: 'tube',
+        primaryColor: '#f7f5f0',
+        secondaryColor: '#d8d0c4',
+        origin: '朝鮮から持ち帰った人物「侘助」に由来する説や、茶の湯の「侘び」の美意識を体現する花であるという説があります。',
+        features: '開ききらないお猪口のような小さな花。花粉を作らない退化した雄しべを持つのがワビスケ系の特徴です。',
+        history: '千利休の時代より茶花として尊ばれ、京都の寺院には樹齢数百年の古木が今も花を咲かせます。',
+        spots: ['京都府京都市 椿寺 地蔵院', '京都府京都市 大徳寺', '神奈川県鎌倉市 報国寺']
+      },
+      {
+        id: 'kurotsubaki',
+        name: '黒椿',
+        kana: 'くろつばき',
+        scientific: "Camellia japonica 'Kuro-tsubaki'",
+        wikiQuery: 'Camellia Kuro-tsubaki',
+        rarity: '希少・珍花',
+        category: 'ヤブツバキ系',
+        groups: ['希少・珍花・原種'],
+        colorFilter: '濃紅・黒',
+        colorLabel: '黒味を帯びた暗紅色',
+        shape: '八重・抱え咲き',
+        season: '遅咲き',
+        seasonDetail: '3月〜5月',
+        svgType: 'double',
+        stamenType: 'tube',
+        primaryColor: '#4f1218',
+        secondaryColor: '#29070a',
+        origin: '蕾が墨のように黒く見え、開花後も漆黒に近い深い暗紅色であることから「黒椿」と名付けられました。',
+        features: 'ビロードのような光沢を持つ暗紅色の極美花。中心の黄金色のしべが宝石のように際立ちます。',
+        history: '江戸時代後期の園芸書にも登場する希少な珍品種。光を透過させるとルビーのように輝きます。',
+        spots: ['石川県野々市市 ののいち椿館', '京都府京都市 霊鑑寺', '福岡県久留米市 世界のつばき館']
+      },
+      {
+        id: 'otome',
+        name: '乙女椿',
+        kana: 'おとめつばき',
+        scientific: "Camellia japonica 'Otome'",
+        wikiQuery: 'Camellia japonica Otome',
+        rarity: '定番・名花',
+        category: 'ユキツバキ系',
+        groups: ['定番・名花'],
+        colorFilter: '桃',
+        colorLabel: '淡桃（桜色）',
+        shape: '千重咲き',
+        season: '中咲き',
+        seasonDetail: '3月〜4月',
+        svgType: 'formal',
+        stamenType: 'none',
+        primaryColor: '#f2bcc6',
+        secondaryColor: '#db8e9e',
+        origin: '恥じらう乙女の頬のような淡い桜色と、整って愛らしい花姿から江戸時代より「乙女椿」と呼ばれます。',
+        features: '外側から中心へ向かって瓦のように整然と重なる千重咲き。雄しべは外から見えず、気品と可愛らしさを兼ね備えます。',
+        history: 'ユキツバキ系の代表的な園芸種で、日本のみならず欧米でも広く愛される人気品種です。',
+        spots: ['東京都 伊豆大島 都立大島公園', '石川県野々市市 ののいち椿館', '京都府京都市 城南宮']
+      },
+      {
+        id: 'bokuhan',
+        name: '卜伴（月光）',
+        kana: 'ぼくはん（がっこう）',
+        scientific: "Camellia japonica 'Bokuhan'",
+        wikiQuery: 'Camellia japonica Bokuhan',
+        rarity: '定番・名花',
+        category: 'ヤブツバキ系',
+        groups: ['定番・名花', '肥後椿・唐子'],
+        colorFilter: '赤・紅',
+        colorLabel: '濃紅に白の唐子',
+        shape: '唐子咲き',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'anemone',
+        stamenType: 'karako',
+        primaryColor: '#9e2a2b',
+        secondaryColor: '#f7f1e6',
+        origin: '江戸初期の医師・歌人「卜伴」が愛培したことに由来。白い中心部が闇夜の月に見えるため別名「月光」とも呼ばれます。',
+        features: '濃紅色の外弁の内側に、純白の小さな花弁（唐子弁）がこんもりと密集する愛らしい唐子咲きの代表花。',
+        history: '江戸時代前期の京都で生まれた名花で、紅白の鮮やかなコントラストが茶花に映えます。',
+        spots: ['京都府京都市 霊鑑寺', '山口県萩市 笠山椿群生林', '東京都 伊豆大島 都立大島公園']
+      },
+      {
+        id: 'shiboriotome',
+        name: '絞り乙女',
+        kana: 'しぼりおとめ',
+        scientific: "Camellia japonica 'Shibori-otome'",
+        wikiQuery: 'Camellia Shibori-otome',
+        rarity: '定番・名花',
+        category: 'ユキツバキ系',
+        groups: ['定番・名花', '絞り・覆輪'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '白〜淡桃に紅絞り',
+        shape: '千重咲き',
+        season: '中咲き',
+        seasonDetail: '3月〜4月',
+        svgType: 'shibori',
+        stamenType: 'none',
+        primaryColor: '#f7e6ea',
+        secondaryColor: '#c9495e',
+        origin: '整った千重咲きの「乙女椿」の枝変わりで、花弁に美しい紅の「絞り（縦縞）」が入ることに由来します。',
+        features: '白〜淡桃色の地に濃紅の縦絞りが入る華麗な千重咲き。一輪ごとに模様が異なり眺めて飽きません。',
+        history: '江戸時代から愛される乙女椿の変異種として、庭園や生け花で高い人気を誇ります。',
+        spots: ['東京都 神代植物公園', '石川県野々市市 ののいち椿館', '東京都 伊豆大島 都立大島公園']
+      },
+      {
+        id: 'akebono',
+        name: '曙',
+        kana: 'あけぼの',
+        scientific: "Camellia japonica 'Akebono'",
+        wikiQuery: 'Camellia japonica Akebono',
+        rarity: '定番・名花',
+        category: 'ヤブツバキ系',
+        groups: ['定番・名花'],
+        colorFilter: '桃',
+        colorLabel: '淡桃（曙色）',
+        shape: '一重・平〜抱え咲き',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'single',
+        stamenType: 'tube',
+        primaryColor: '#f0bdc6',
+        secondaryColor: '#d98a9a',
+        origin: '夜がほのかに明け始める空の色（曙色）を思わせる、透明感のある淡い桃色の花色にちなんで名付けられました。',
+        features: '大きく開いた端正な一重咲きで、柔らかな桃色のグラデーションと黄色の筒しべが春らしい明るさを添えます。',
+        history: '日本の古典園芸品種として古くから親しまれ、庭木・茶花の双方で人気があります。',
+        spots: ['山口県萩市 笠山椿群生林', '京都府京都市 椿寺 地蔵院', '東京都 神代植物公園']
+      },
+      {
+        id: 'goshiki',
+        name: '五色八重散椿',
+        kana: 'ごしきやえちりつばき',
+        scientific: "Camellia japonica 'Goshiki-yae-chiri-tsubaki'",
+        wikiQuery: 'Goshiki yae chiri tsubaki',
+        rarity: '希少・珍花',
+        category: 'ヤブツバキ系',
+        groups: ['希少・珍花・原種', '絞り・覆輪'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '五色（紅・白・桃・絞り）',
+        shape: '八重・散り咲き',
+        season: '遅咲き',
+        seasonDetail: '3月〜4月',
+        svgType: 'shibori',
+        stamenType: 'flare',
+        primaryColor: '#d97380',
+        secondaryColor: '#faf8f5',
+        origin: '一本の木に紅・白・桃・絞りなど五色に咲き分け、八重咲きで花びらが一枚ずつ散る珍しい性質から名付けられました。',
+        features: '椿には稀な「散り椿」で、桜のように花びらがハラハラと散ります。樹齢を重ねるほどに多彩な咲き分けを見せます。',
+        history: '京都・椿寺（地蔵院）の樹齢約400年の古木は豊臣秀吉が献木したと伝わる名木です。',
+        spots: ['京都府京都市 椿寺 地蔵院', '石川県野々市市 ののいち椿館', '滋賀県彦根市 彦根城']
+      },
+      {
+        id: 'konwabisuke',
+        name: '紺侘助',
+        kana: 'こんわびすけ',
+        scientific: "Camellia wabisuke 'Kon-wabisuke'",
+        wikiQuery: 'Camellia Kon-wabisuke',
+        rarity: '希少・珍花',
+        category: 'ワビスケ系',
+        groups: ['ワビスケ系', '希少・珍花・原種'],
+        colorFilter: '濃紅・黒',
+        colorLabel: '濃紅紫',
+        shape: '一重・猪口咲き（小輪）',
+        season: '早咲き',
+        seasonDetail: '11月〜3月',
+        svgType: 'choko',
+        stamenType: 'tube',
+        primaryColor: '#6d1d30',
+        secondaryColor: '#420d1a',
+        origin: '暗みと紫を帯びた深い紅色が「紺色」のように落ち着いて見える侘助であることから名付けられました。',
+        features: 'ワビスケ系の中でも特にシックで深みのある小輪の猪口咲き。茶室に凛とした緊張感をもたらします。',
+        history: '江戸時代から茶花として愛培されてきた古典品種で、白侘助との紅白組み合わせも好まれます。',
+        spots: ['京都府京都市 大徳寺', '石川県野々市市 ののいち椿館', '東京都 伊豆大島 都立大島公園']
+      },
+      {
+        id: 'seiohbo',
+        name: '西王母',
+        kana: 'せいおうぼ',
+        scientific: "Camellia japonica 'Seiobo'",
+        wikiQuery: 'Camellia japonica Seiobo',
+        rarity: '定番・名花',
+        category: 'ヤブツバキ系',
+        groups: ['定番・名花'],
+        colorFilter: '桃',
+        colorLabel: '白地に淡桃ぼかし',
+        shape: '一重・抱え咲き',
+        season: '早咲き',
+        seasonDetail: '9月〜4月（極早咲き）',
+        svgType: 'single',
+        stamenType: 'tube',
+        primaryColor: '#f5dce0',
+        secondaryColor: '#d97a8e',
+        origin: '中国古代の伝説の仙女「西王母」にちなみ、不老長寿の象徴である桃を思わせる上品でふくよかな花姿から命名。',
+        features: '秋から咲き始める早咲き名花の代表格。白地に淡い桃色のぼかしが入り、蕾のふっくらした形が茶花に人気です。',
+        history: '加賀（石川県）で古くから愛培されてきた名花で、兼六園など北陸の名園でも見られます。',
+        spots: ['石川県金沢市 兼六園', '石川県野々市市 ののいち椿館', '京都府京都市 椿寺 地蔵院']
+      },
+      {
+        id: 'shiratama',
+        name: '白玉',
+        kana: 'しらたま',
+        scientific: "Camellia japonica 'Shiratama'",
+        wikiQuery: 'Camellia japonica Shiratama',
+        rarity: '定番・名花',
+        category: 'ヤブツバキ系',
+        groups: ['定番・名花'],
+        colorFilter: '白',
+        colorLabel: '純白',
+        shape: '一重・抱え咲き',
+        season: '早咲き',
+        seasonDetail: '11月〜4月',
+        svgType: 'single',
+        stamenType: 'tube',
+        primaryColor: '#faf8f5',
+        secondaryColor: '#dfd8cc',
+        origin: '真珠のように丸くふくよかで、一切の濁りがない純白の蕾と花姿から「白玉」と名付けられました。',
+        features: '早咲き白椿の最高峰。丸い抱え咲きの純白の花弁と、澄んだ黄色の筒しべの調和が究極の気品を放ちます。',
+        history: '江戸時代から「茶花の白玉」として最も尊ばれてきた名花の一つです。',
+        spots: ['京都府京都市 城南宮', '石川県野々市市 ののいち椿館', '東京都 小石川後楽園']
+      },
+      {
+        id: 'hichirimen',
+        name: '緋縮緬',
+        kana: 'ひちりめん',
+        scientific: "Camellia japonica 'Hi-chirimen'",
+        wikiQuery: 'Camellia Hi-chirimen',
+        rarity: '希少・珍花',
+        category: 'ヤブツバキ系',
+        groups: ['希少・珍花・原種'],
+        colorFilter: '赤・紅',
+        colorLabel: '濃紅・緋色',
+        shape: '八重・ちりめん弁',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'double',
+        stamenType: 'flare',
+        primaryColor: '#b02124',
+        secondaryColor: '#7a1214',
+        origin: '花弁に細かいシボ（しわ）が寄り、高級な「緋色の縮緬（ちりめん）織」のように見えることから名付けられました。',
+        features: '独特の質感のある波打ち・ちりめん弁を持つ希少な濃紅花。光を受けると織物のような奥深い陰影を見せます。',
+        history: '江戸時代の古典園芸種に数えられ、その特殊な弁質から椿コレクターの間で高く評価されています。',
+        spots: ['石川県野々市市 ののいち椿館', '福岡県久留米市 世界のつばき館', '島根県松江市 松江フォーゲルパーク']
+      },
+      {
+        id: 'kinkacha',
+        name: '金花茶',
+        kana: 'きんかちゃ',
+        scientific: 'Camellia chrysantha',
+        wikiQuery: 'Camellia chrysantha',
+        rarity: '原種・幻の椿',
+        category: '原種・海外系',
+        groups: ['希少・珍花・原種'],
+        colorFilter: '黄',
+        colorLabel: '黄金色・鮮黄',
+        shape: '一重・抱え〜杯咲き',
+        season: '中咲き',
+        seasonDetail: '1月〜3月',
+        svgType: 'single',
+        stamenType: 'flare',
+        primaryColor: '#e5b82e',
+        secondaryColor: '#c28d0e',
+        origin: '椿属の中で極めて珍しい「黄金色の花」を咲かせることから「金花茶（きんかちゃ）」と名付けられました。',
+        features: '蝋細工のような厚みのある鮮やかな黄色の花弁を持つ原種。黄色い椿の育種に欠かせない「幻の椿」です。',
+        history: '1965年に中国広西チワン族自治区で再発見され、「植物界のパンダ」とも呼ばれるほど世界中に衝撃を与えました。',
+        spots: ['福岡県久留米市 世界のつばき館', '島根県松江市 松江フォーゲルパーク', '石川県野々市市 ののいち椿館']
+      },
+      {
+        id: 'kujakutsubaki',
+        name: '孔雀椿',
+        kana: 'くじゃくつばき',
+        scientific: "Camellia japonica 'Kujaku-tsubaki'",
+        wikiQuery: 'Camellia Kujaku-tsubaki',
+        rarity: '希少・珍花',
+        category: 'ヤブツバキ系',
+        groups: ['希少・珍花・原種'],
+        colorFilter: '赤・紅',
+        colorLabel: '鮮紅〜濃紅',
+        shape: '一重・大輪・枝垂れ性',
+        season: '遅咲き',
+        seasonDetail: '3月〜5月',
+        svgType: 'single',
+        stamenType: 'flare',
+        primaryColor: '#b52d30',
+        secondaryColor: '#82191b',
+        origin: '枝が長く垂れ下がって花を咲かせる優雅な樹形が、羽を広げた「孔雀」のように見えることに由来します。',
+        features: '椿では珍しい枝垂れ性の樹形に、やや細弁で星形を思わせる鮮やかな紅色の花を次々と咲かせます。',
+        history: '江戸時代から珍種として記録され、生け花や盆栽、庭園の主木としても非常に目を引く存在です。',
+        spots: ['石川県野々市市 ののいち椿館', '東京都 伊豆大島 都立大島公園', '福岡県久留米市 世界のつばき館']
+      },
+      {
+        id: 'iwaneshbori',
+        name: '岩根絞り',
+        kana: 'いわねしぼり',
+        scientific: "Camellia japonica 'Iwane-shibori'",
+        wikiQuery: 'Camellia Iwane-shibori',
+        rarity: '定番・名花',
+        category: 'ヤブツバキ系・肥後関連',
+        groups: ['定番・名花', '絞り・覆輪', '肥後椿・唐子'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '濃紅に白斑・白絞り',
+        shape: '一重・平咲き（中〜大輪）',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'shibori',
+        stamenType: 'higo',
+        primaryColor: '#9e2a2b',
+        secondaryColor: '#faf8f5',
+        origin: '江戸時代の名人・岩根某が育成したことに由来する説や、岩に苔・雪が絡む情景になぞらえた説があります。',
+        features: '艶やかな濃紅地に美しい白斑（星斑・横斑）が散る華麗な花姿。大きく開くしべも豪華で、肥後椿の祖とも関連が深いです。',
+        history: '古くから江戸や肥後（熊本）で愛され、海外でも「Iwane」として広く知られる名花です。',
+        spots: ['熊本県熊本市 水前寺成趣園', '石川県野々市市 ののいち椿館', '東京都 伊豆大島 都立大島公園']
+      },
+      {
+        id: 'showawabisuke',
+        name: '昭和侘助',
+        kana: 'しょうわわびすけ',
+        scientific: "Camellia wabisuke 'Showa-wabisuke'",
+        wikiQuery: 'Camellia Showa-wabisuke',
+        rarity: '定番・名花',
+        category: 'ワビスケ系',
+        groups: ['定番・名花', 'ワビスケ系'],
+        colorFilter: '桃',
+        colorLabel: '濃桃（初刈は紅）',
+        shape: '一重・猪口咲き（小輪）',
+        season: '早咲き',
+        seasonDetail: '11月〜3月',
+        svgType: 'choko',
+        stamenType: 'tube',
+        primaryColor: '#d45d75',
+        secondaryColor: '#a6384e',
+        origin: '昭和の初めに世に広く紹介されたことにちなんで「昭和侘助」と名付けられました（別名・初刈）。',
+        features: 'ワビスケ系の中でも花付きが極めて良く、明るい濃桃色の小輪が冬の庭を温かく彩ります。',
+        history: '強健で育てやすいため、茶花のみならず一般の庭木としても広く普及しました。',
+        spots: ['三重県鈴鹿市 椿大神社', '京都府京都市 椿寺 地蔵院', '東京都 神代植物公園']
+      },
+      {
+        id: 'jikko',
+        name: '日光（じっこう）',
+        kana: 'じっこう（別名：紅唐子）',
+        scientific: "Camellia japonica 'Jikko'",
+        wikiQuery: 'Camellia japonica Jikko',
+        rarity: '定番・名花',
+        category: 'ヤブツバキ系',
+        groups: ['定番・名花', '肥後椿・唐子'],
+        colorFilter: '赤・紅',
+        colorLabel: '鮮紅・朱紅',
+        shape: '唐子咲き',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'anemone',
+        stamenType: 'karako',
+        primaryColor: '#bf2628',
+        secondaryColor: '#e05355',
+        origin: '太陽の光を浴びたような明るく力強い紅の唐子咲きであることから「日光（じっこう）」と名付けられました。',
+        features: '外弁も中心の唐子弁もすべて鮮やかな紅色に染まる「紅唐子」の代表品種。圧倒的な華やかさがあります。',
+        history: '江戸時代から「月光（卜伴）」と対をなす名花として親しまれてきました。',
+        spots: ['山口県萩市 笠山椿群生林', '京都府京都市 霊鑑寺', '東京都 伊豆大島 都立大島公園']
+      },
+      {
+        id: 'higofuji',
+        name: '肥後椿・富士',
+        kana: 'ひごつばき・ふじ',
+        scientific: "Camellia japonica 'Fuji' (Higo)",
+        wikiQuery: 'Higo camellia Fuji',
+        rarity: '希少・珍花',
+        category: '肥後椿',
+        groups: ['肥後椿・唐子', '希少・珍花・原種'],
+        colorFilter: '白',
+        colorLabel: '純白',
+        shape: '一重・平咲き（大輪・梅芯）',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'single',
+        stamenType: 'higo',
+        primaryColor: '#faf8f5',
+        secondaryColor: '#d9d2c5',
+        origin: '霊峰・富士山の雪のように清らかで堂々たる純白の大輪であることから名付けられた肥後椿の名品。',
+        features: '純白の大きな花弁に、100本以上の雄しべが梅の花のように放射状に開く「梅芯（うめしん）」が見事です。',
+        history: '肥後藩の武士たちが門外不出で磨き上げた「肥後六花」の一つ。格調高い美しさを今に伝えます。',
+        spots: ['熊本県熊本市 水前寺成趣園', '福岡県久留米市 世界のつばき館', '石川県野々市市 ののいち椿館']
+      },
+      {
+        id: 'katsuragishibori',
+        name: '葛城絞り',
+        kana: 'かつらぎしぼり',
+        scientific: "Camellia japonica 'Katsuragi-shibori'",
+        wikiQuery: 'Camellia Katsuragi-shibori',
+        rarity: '希少・珍花',
+        category: 'ヤブツバキ系',
+        groups: ['希少・珍花・原種', '絞り・覆輪'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '白地に紅の縦・小絞り',
+        shape: '一重・平咲き（大輪）',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'shibori',
+        stamenType: 'flare',
+        primaryColor: '#faf8f5',
+        secondaryColor: '#b82c30',
+        origin: '奈良と大阪の境にそびえる名峰「葛城山」にちなむ、古典的な大輪絞り椿の代表格。',
+        features: '純白の大輪の花弁に、鮮やかな紅色の縦絞りや小絞りが大胆かつ繊細に入ります。',
+        history: '江戸時代後期の園芸書にも登場し、絞り椿の美しさを体現する名花として保存されています。',
+        spots: ['石川県野々市市 ののいち椿館', '京都府京都市 椿寺 地蔵院', '福岡県久留米市 世界のつばき館']
+      },
+      {
+        id: 'arajishi',
+        name: '荒獅子',
+        kana: 'あらじし',
+        scientific: "Camellia japonica 'Arajishi'",
+        wikiQuery: 'Camellia japonica Arajishi',
+        rarity: '定番・名花',
+        category: 'ヤブツバキ系',
+        groups: ['定番・名花'],
+        colorFilter: '赤・紅',
+        colorLabel: '濃紅',
+        shape: '獅子咲き（大輪）',
+        season: '早咲き',
+        seasonDetail: '9月〜1月',
+        svgType: 'peony',
+        stamenType: 'karako',
+        primaryColor: '#a82225',
+        secondaryColor: '#751315',
+        origin: '雄々しく荒々しく波打つ花弁と盛り上がる中心部が、能や歌舞伎の「獅子」のたてがみに似ていることから命名。',
+        features: '秋から冬にかけていち早く咲き始める極早咲きの大輪・獅子咲き。冬の庭で圧倒的な存在感を放ちます。',
+        history: '江戸時代から愛される豪壮な名花で、九州や西日本の名園でもよく見られます。',
+        spots: ['福岡県久留米市 世界のつばき館', '東京都 伊豆大島 都立大島公園', '島根県松江市 松江フォーゲルパーク']
+      },
+      {
+        id: 'edonishiki',
+        name: '江戸錦',
+        kana: 'えどにしき',
+        scientific: "Camellia japonica 'Edo-nishiki'",
+        wikiQuery: 'Camellia Edo-nishiki',
+        rarity: '定番・名花',
+        category: 'ヤブツバキ系',
+        groups: ['定番・名花', '絞り・覆輪'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '白地に紅の絞り・斑',
+        shape: '八重・平咲き（大輪）',
+        season: '中咲き',
+        seasonDetail: '3月〜4月',
+        svgType: 'shibori',
+        stamenType: 'flare',
+        primaryColor: '#faf8f5',
+        secondaryColor: '#ad262a',
+        origin: '江戸の華やかな「錦絵」を思わせる、豪華な絞りの色彩から名付けられた江戸古典椿。',
+        features: '白地に鮮やかな紅色の縦絞りや覆輪が入る大輪の八重咲き。豪華絢爛な花姿が春の庭を彩ります。',
+        history: '江戸時代後期に育成され、その華やかさから今なお国内外で高い人気を誇ります。',
+        spots: ['東京都 伊豆大島 都立大島公園', '石川県野々市市 ののいち椿館', '福岡県久留米市 世界のつばき館']
+      },
+      {
+        id: 'sanpeitsubaki',
+        name: '参平椿',
+        kana: 'さんぺいつばき',
+        scientific: "Camellia japonica 'Sanpei-tsubaki'",
+        wikiQuery: 'Camellia Sanpei-tsubaki',
+        rarity: '原種・幻の椿',
+        category: 'ヤブツバキ系（斑入り）',
+        groups: ['希少・珍花・原種', '絞り・覆輪'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '紅地に白絞り（葉も斑入り）',
+        shape: '一重・抱え咲き（小〜中輪）',
+        season: '中咲き',
+        seasonDetail: '2月〜4月',
+        svgType: 'shibori',
+        stamenType: 'tube',
+        primaryColor: '#a62629',
+        secondaryColor: '#faf8f5',
+        origin: '長崎県五島列島・福江島の「参平」という人物の庭で発見されたことに由来する、極めて珍しい原種系椿。',
+        features: '花弁だけでなく「葉にも美しい黄白の斑」が入る珍種。花期以外も観葉植物のように楽しめます。',
+        history: '五島列島の豊かなヤブツバキの変異が生んだ奇跡の一品種として、希少植物ファンに愛されています。',
+        spots: ['長崎県五島市 玉之浦椿の里', '福岡県久留米市 世界のつばき館', '石川県野々市市 ののいち椿館']
+      },
+      {
+        id: 'kikutouji',
+        name: '菊冬至',
+        kana: 'きくとうじ',
+        scientific: "Camellia japonica 'Kiku-toji'",
+        wikiQuery: 'Camellia Kiku-toji',
+        rarity: '希少・珍花',
+        category: 'ヤブツバキ系',
+        groups: ['希少・珍花・原種', '絞り・覆輪'],
+        colorFilter: '絞り・覆輪',
+        colorLabel: '白〜淡桃に紅絞り',
+        shape: '千重・八重咲き（小輪）',
+        season: '早咲き',
+        seasonDetail: '11月〜3月',
+        svgType: 'formal',
+        stamenType: 'none',
+        primaryColor: '#f5e6e8',
+        secondaryColor: '#b53139',
+        origin: '菊のように整った弁をもち、「冬至」のころから咲き始めることに由来する優雅な古典椿。',
+        features: '小輪ながら幾重にも整然と重なる花弁の造形美が際立ちます。冬枯れの茶室に品良く映える名花です。',
+        history: '江戸時代から続く古典品種で、整った花形と早咲きの性質が愛され続けています。',
+        spots: ['京都府京都市 霊鑑寺', '石川県野々市市 ののいち椿館', '山口県萩市 笠山椿群生林']
+      },
+      {
+        id: 'sazanka',
+        name: '山茶花（サザンカ・比較用）',
+        kana: 'さざんか',
+        scientific: 'Camellia sasanqua',
+        wikiQuery: 'Camellia sasanqua',
+        rarity: '定番・名花',
+        category: 'サザンカ種（比較用）',
+        groups: ['サザンカ比較'],
+        colorFilter: '桃',
+        colorLabel: '淡桃〜濃桃・白',
+        shape: '一重・平咲き',
+        season: '早咲き',
+        seasonDetail: '10月〜12月',
+        svgType: 'single',
+        stamenType: 'flare',
+        primaryColor: '#e67c93',
+        secondaryColor: '#c24c66',
+        origin: '中国でツバキ類を指した「山茶」に由来し、「山茶花（サンサカ）」が訛ってサザンカとなりました。',
+        features: '椿とよく似ていますが、花びらが「一枚ずつハラハラと散る」「秋〜初冬に咲く」「ほのかな香りがある」「雄しべが放射状に開く」点が大きな違いです。',
+        history: '日本の固有種（西日本に自生）。生垣や公園樹として古くから暮らしに親しまれてきました。',
+        spots: ['東京都 新宿御苑', '佐賀県吉野ヶ里町 宝満神社', '福岡県久留米市 世界のつばき館']
+      }
+    ];
+
+    // ==============================
+    // 全国の名所ガイド（9ヶ所）
+    // ==============================
+    const famousSpots = [
+      {
+        region: '山口県 萩市',
+        name: '笠山椿群生林',
+        bestSeason: '2月中旬〜3月下旬',
+        cultivars: 'ヤブツバキ（約25,000本・約60品種）、日光、曙など',
+        desc: '日本海を望む約10haの溶岩台地にヤブツバキが自生。落ち椿が地面を真っ赤な絨毯のように染める絶景スポットです。',
+        mapQuery: '笠山椿群生林 山口県萩市'
+      },
+      {
+        region: '長崎県 五島市',
+        name: '五島列島・玉之浦',
+        bestSeason: '2月〜3月',
+        cultivars: '玉之浦、参平椿、ヤブツバキなど',
+        desc: '幻の椿「玉之浦」発祥の地。島内に約900万本ものヤブツバキが自生し、青い海と赤い花の対比が圧巻です。',
+        mapQuery: '玉之浦椿の里 長崎県五島市'
+      },
+      {
+        region: '東京都 大島町',
+        name: '伊豆大島・東京都立大島公園',
+        bestSeason: '1月下旬〜3月中旬',
+        cultivars: 'ヤブツバキ、玉之浦、乙女椿など約1,000品種',
+        desc: '国際優秀つばき園に認定される日本有数の椿の島。約3,200本の椿園や椿資料館があり、椿まつりで賑わいます。',
+        mapQuery: '東京都立大島公園 椿園'
+      },
+      {
+        region: '京都府 京都市',
+        name: '地蔵院（椿寺）',
+        bestSeason: '3月中旬〜4月上旬',
+        cultivars: '五色八重散椿、白侘助、西王母、曙など',
+        desc: '豊臣秀吉が献木したと伝わる樹齢約400年の「五色八重散椿」の名所。五色の花が散る風情が幽玄です。',
+        mapQuery: '椿寺 地蔵院 京都府京都市'
+      },
+      {
+        region: '熊本県 熊本市',
+        name: '水前寺成趣園（肥後椿）',
+        bestSeason: '2月下旬〜4月上旬',
+        cultivars: '肥後椿・富士、岩根絞りなど肥後六花',
+        desc: '肥後細川藩ゆかりの名園。大輪で梅芯の雄しべが豪壮な「肥後椿」をはじめ、熊本の伝統園芸文化を感じられます。',
+        mapQuery: '水前寺成趣園 熊本県熊本市'
+      },
+      {
+        region: '新潟県 加茂市',
+        name: '加茂山公園（雪椿の里）',
+        bestSeason: '4月中旬〜5月上旬',
+        cultivars: 'ユキツバキ（雪椿）など',
+        desc: '雪国の春を告げる新潟県花・ユキツバキの群生地。雪解けの山肌に鮮やかな紅色の花が咲き誇ります。',
+        mapQuery: '加茂山公園 新潟県加茂市'
+      },
+      {
+        region: '三重県 鈴鹿市',
+        name: '椿大神社',
+        bestSeason: '2月〜4月',
+        cultivars: 'ヤブツバキ、太郎冠者、昭和侘助など',
+        desc: '猿田彦大神を祀る全国椿神社の総本宮。境内の椿の小径には様々な品種が植えられ、参拝とともに楽しめます。',
+        mapQuery: '椿大神社 三重県鈴鹿市'
+      },
+      {
+        region: '島根県 松江市',
+        name: '松江フォーゲルパーク',
+        bestSeason: '1月〜4月（温室は通年見頃）',
+        cultivars: '金花茶、緋縮緬、荒獅子など約1,000種',
+        desc: '国際優秀つばき園認定の植物園。天候を気にせず大温室で希少な原種・金花茶や国内外の椿を間近に鑑賞できます。',
+        mapQuery: '松江フォーゲルパーク 島根県松江市'
+      },
+      {
+        region: '福岡県 久留米市',
+        name: '世界のつばき館',
+        bestSeason: '2月〜4月',
+        cultivars: '金花茶、肥後椿、隠れ磯、参平椿、黒椿など',
+        desc: '世界有数の椿の産地・久留米にある拠点施設。日本の希少な古典品種から海外の原種まで幅広く展示・保存されています。',
+        mapQuery: '世界のつばき館 福岡県久留米市'
+      }
+    ];
+
+    // ==============================
+    // カスタムSVG花イラスト生成
+    // ==============================
+    function generateTsubakiSVG(item) {
+      const { svgType, stamenType, primaryColor, secondaryColor } = item;
+      const uid = 'g_' + item.id + '_' + Math.random().toString(36).slice(2, 6);
+      const isLight = ['#faf8f5', '#f7f5f0', '#f5dce0', '#f7e6ea', '#f5e6e8'].includes(primaryColor.toLowerCase());
+      const strokeCol = isLight ? '#d8d0c4' : 'rgba(255,255,255,0.22)';
+
+      // 葉っぱ
+      const leaves = `
+        <g opacity="0.93">
+          <ellipse cx="26" cy="74" rx="18" ry="8.5" transform="rotate(-35 26 74)" fill="#3a5a40" />
+          <path d="M14 81 Q26 74 38 67" stroke="#6c9172" stroke-width="1" fill="none" />
+          <ellipse cx="76" cy="74" rx="17" ry="8" transform="rotate(32 76 74)" fill="#2d4732" />
+          <path d="M64 67 Q76 74 88 81" stroke="#6c9172" stroke-width="1" fill="none" />
+        </g>
+      `;
+
+      // しべ（雄しべ）パターン
+      let stamenSVG = '';
+      if (stamenType === 'tube') {
+        stamenSVG = `<circle cx="50" cy="50" r="6" fill="#e6c25a" />`;
+        for (let i = 0; i < 12; i++) {
+          const rad = (i * 30 * Math.PI) / 180;
+          const x = 50 + Math.cos(rad) * 8;
+          const y = 50 + Math.sin(rad) * 8;
+          stamenSVG += `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#fff8dc" stroke-width="1.2" />`;
+          stamenSVG += `<circle cx="${x}" cy="${y}" r="1.4" fill="#c99b24" />`;
+        }
+      } else if (stamenType === 'flare') {
+        stamenSVG = `<circle cx="50" cy="50" r="5" fill="#e6c25a" />`;
+        for (let i = 0; i < 16; i++) {
+          const rad = (i * 22.5 * Math.PI) / 180;
+          const x = 50 + Math.cos(rad) * 11;
+          const y = 50 + Math.sin(rad) * 11;
+          stamenSVG += `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#fff8dc" stroke-width="1.1" />`;
+          stamenSVG += `<circle cx="${x}" cy="${y}" r="1.5" fill="#c4931d" />`;
+        }
+      } else if (stamenType === 'higo') {
+        // 梅芯（放射状に多くのしべ）
+        stamenSVG = `<circle cx="50" cy="50" r="6.5" fill="#f0cf65" />`;
+        for (let i = 0; i < 24; i++) {
+          const rad = (i * 15 * Math.PI) / 180;
+          const r = i % 2 === 0 ? 16 : 13;
+          const x = 50 + Math.cos(rad) * r;
+          const y = 50 + Math.sin(rad) * r;
+          stamenSVG += `<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="#fffdf0" stroke-width="0.9" />`;
+          stamenSVG += `<circle cx="${x}" cy="${y}" r="1.3" fill="#c99416" />`;
+        }
+      } else if (stamenType === 'karako' && svgType !== 'anemone') {
+        stamenSVG = `<circle cx="50" cy="50" r="5" fill="#f0c855" />`;
+        for (let i = 0; i < 8; i++) {
+          const rad = (i * 45 * Math.PI) / 180;
+          stamenSVG += `<circle cx="${50 + Math.cos(rad) * 7.5}" cy="${50 + Math.sin(rad) * 7.5}" r="2.2" fill="${secondaryColor}" opacity="0.9" />`;
+        }
+      }
+
+      // 花弁パターン
+      let petals = '';
+      if (svgType === 'single') {
+        for (let i = 0; i < 5; i++) {
+          petals += `<path d="M50 50 C33 34, 31 13, 50 12 C69 13, 67 34, 50 50 Z" fill="url(#${uid})" stroke="${strokeCol}" stroke-width="0.9" transform="rotate(${i * 72 - 90} 50 50)" />`;
+        }
+      } else if (svgType === 'choko') {
+        for (let i = 0; i < 5; i++) {
+          petals += `<path d="M50 52 C38 40, 37 22, 50 20 C63 22, 62 40, 50 52 Z" fill="url(#${uid})" stroke="${strokeCol}" stroke-width="1" transform="rotate(${i * 72 - 90} 50 50)" />`;
+        }
+      } else if (svgType === 'fukurin') {
+        for (let i = 0; i < 5; i++) {
+          const rot = i * 72 - 90;
+          petals += `<path d="M50 50 C32 34, 30 12, 50 11 C70 12, 68 34, 50 50 Z" fill="${secondaryColor}" stroke="#ded7cb" stroke-width="0.8" transform="rotate(${rot} 50 50)" />`;
+          petals += `<path d="M50 50 C36 36, 35 17, 50 16 C65 17, 64 36, 50 50 Z" fill="${primaryColor}" transform="rotate(${rot} 50 50)" />`;
+        }
+      } else if (svgType === 'double' || svgType === 'peony') {
+        for (let i = 0; i < 7; i++) {
+          petals += `<path d="M50 50 C34 34, 32 13, 50 12 C68 13, 66 34, 50 50 Z" fill="url(#${uid})" stroke="${strokeCol}" stroke-width="0.8" transform="rotate(${i * (360/7) - 90} 50 50)" />`;
+        }
+        for (let i = 0; i < 6; i++) {
+          petals += `<path d="M50 50 C39 39, 38 21, 50 20 C62 21, 61 39, 50 50 Z" fill="${primaryColor}" stroke="${strokeCol}" stroke-width="0.8" transform="rotate(${i * 60 + 20} 50 50)" />`;
+        }
+        if (svgType === 'peony') {
+          for (let i = 0; i < 5; i++) {
+            petals += `<path d="M50 50 C42 42, 41 28, 50 27 C59 28, 58 42, 50 50 Z" fill="${secondaryColor}" stroke="rgba(255,255,255,0.28)" stroke-width="0.7" transform="rotate(${i * 72} 50 50)" />`;
+          }
+        }
+      } else if (svgType === 'shibori') {
+        for (let i = 0; i < 6; i++) {
+          const rot = i * 60 - 90;
+          petals += `<path d="M50 50 C33 34, 31 13, 50 12 C69 13, 67 34, 50 50 Z" fill="${primaryColor}" stroke="#ddd5c7" stroke-width="0.8" transform="rotate(${rot} 50 50)" />`;
+          petals += `<line x1="50" y1="45" x2="50" y2="16" stroke="${secondaryColor}" stroke-width="${i % 2 === 0 ? 2.4 : 1.5}" stroke-linecap="round" opacity="0.82" transform="rotate(${rot} 50 50)" />`;
+          petals += `<line x1="45" y1="38" x2="43" y2="20" stroke="${secondaryColor}" stroke-width="1.2" stroke-linecap="round" opacity="0.6" transform="rotate(${rot} 50 50)" />`;
+        }
+      } else if (svgType === 'formal') {
+        for (let i = 0; i < 8; i++) {
+          petals += `<path d="M50 50 C36 36, 35 14, 50 13 C65 14, 64 36, 50 50 Z" fill="url(#${uid})" stroke="${strokeCol}" stroke-width="0.7" transform="rotate(${i * 45} 50 50)" />`;
+        }
+        for (let i = 0; i < 8; i++) {
+          petals += `<path d="M50 50 C40 40, 39 22, 50 21 C61 22, 60 40, 50 50 Z" fill="${primaryColor}" stroke="rgba(255,255,255,0.4)" stroke-width="0.7" transform="rotate(${i * 45 + 22.5} 50 50)" />`;
+        }
+        for (let i = 0; i < 6; i++) {
+          petals += `<path d="M50 50 C43 43, 42 31, 50 30 C58 31, 57 43, 50 50 Z" fill="${secondaryColor}" stroke="rgba(255,255,255,0.4)" stroke-width="0.6" transform="rotate(${i * 60} 50 50)" />`;
+        }
+        petals += `<circle cx="50" cy="50" r="4.5" fill="${primaryColor}" stroke="rgba(255,255,255,0.5)" stroke-width="0.8" />`;
+      } else if (svgType === 'anemone') {
+        for (let i = 0; i < 5; i++) {
+          petals += `<path d="M50 50 C32 34, 30 13, 50 12 C70 13, 68 34, 50 50 Z" fill="url(#${uid})" stroke="${strokeCol}" stroke-width="0.9" transform="rotate(${i * 72 - 90} 50 50)" />`;
+        }
+        [[50,50],[43,46],[57,46],[45,55],[55,55],[50,42],[40,51],[60,51],[50,58]].forEach(([x,y], idx) => {
+          petals += `<circle cx="${x}" cy="${y}" r="${idx === 0 ? 5 : 4.2}" fill="${secondaryColor}" stroke="#e0d6c6" stroke-width="0.6" />`;
+        });
+      }
+
+      return `
+        <svg class="flower-svg w-full h-full drop-shadow-sm" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="${uid}" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="${secondaryColor}" />
+              <stop offset="75%" stop-color="${primaryColor}" />
+              <stop offset="100%" stop-color="${primaryColor}" />
+            </radialGradient>
+          </defs>
+          ${leaves}
+          ${petals}
+          ${stamenSVG}
+        </svg>
+      `;
+    }
+
+    // ==============================
+    // 状態・フィルター・描画
+    // ==============================
+    let filters = { search: '', group: 'すべて', color: 'すべて', season: 'すべて' };
+    const gridEl = document.getElementById('tsubakiGrid');
+    const emptyEl = document.getElementById('emptyState');
+    const countEl = document.getElementById('resultCount');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+    function getRarityBadgeClass(rarity) {
+      if (rarity.includes('希少') || rarity.includes('原種')) {
+        return 'bg-gold-light text-amber-900 border border-gold/40';
+      }
+      return 'bg-moss-light text-moss border border-moss/20';
+    }
+
+    function renderGrid() {
+      const q = filters.search.trim().toLowerCase();
+      const filtered = tsubakiData.filter(item => {
+        const mGroup = filters.group === 'すべて' || item.groups.includes(filters.group);
+        const mColor = filters.color === 'すべて' || item.colorFilter === filters.color;
+        const mSeason = filters.season === 'すべて' || item.season === filters.season;
+        const mSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.kana.toLowerCase().includes(q) ||
+          item.origin.toLowerCase().includes(q) ||
+          item.features.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.spots.some(s => s.toLowerCase().includes(q));
+        return mGroup && mColor && mSeason && mSearch;
+      });
+
+      countEl.textContent = `${filtered.length} 品種を表示中`;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.innerHTML = filtered.map(item => `
+        <article
+          onclick="openModal('${item.id}')"
+          class="tsubaki-card cursor-pointer bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between p-4 sm:p-5"
+        >
+          <div>
+            <!-- SVG花イラスト -->
+            <div class="relative h-40 rounded-xl bg-washi border border-stone-100 flex items-center justify-center mb-3.5 p-3">
+              <div class="w-28 h-28">
+                ${generateTsubakiSVG(item)}
+              </div>
+              <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-medium ${getRarityBadgeClass(item.rarity)}">
+                ${item.rarity}
+              </span>
+              <span class="absolute bottom-2 left-2.5 text-[10px] text-ink-muted">${item.season}</span>
+            </div>
+
+            <!-- 名前 -->
+            <h3 class="font-serif text-lg font-bold text-ink leading-snug">${item.name}</h3>
+            <p class="text-[11px] text-ink-muted mb-2">${item.kana}</p>
+
+            <!-- タグ -->
+            <div class="flex flex-wrap gap-1 mb-2.5">
+              <span class="px-2 py-0.5 rounded bg-crimson-soft/70 text-crimson-deep text-[10px] font-medium">${item.colorFilter}</span>
+              <span class="px-2 py-0.5 rounded bg-stone-100 text-ink-muted text-[10px]">${item.shape}</span>
+            </div>
+
+            <!-- 由来の抜粋 -->
+            <p class="text-xs text-ink-muted leading-relaxed line-clamp-2 mb-3">${item.origin}</p>
+          </div>
+
+          <!-- 下部：画像リンク＆詳細 -->
+          <div class="pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+              <a
+                href="${getGoogleImageUrl(item.name)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-2 py-1 rounded bg-washi border border-stone-200 text-[10px] font-medium text-ink hover:border-crimson hover:text-crimson transition"
+              >
+                画像: Google
+              </a>
+              <a
+                href="${getWikimediaUrl(item.wikiQuery)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-2 py-1 rounded bg-washi border border-stone-200 text-[10px] font-medium text-ink hover:border-crimson hover:text-crimson transition"
+              >
+                Wikimedia
+              </a>
+            </div>
+            <span class="text-xs font-medium text-crimson">詳細 →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderSpots() {
+      document.getElementById('spotsGrid').innerHTML = famousSpots.map(spot => `
+        <article class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-moss-light text-moss text-xs font-medium">${spot.region}</span>
+              <span class="text-xs text-ink-muted">見頃：${spot.bestSeason}</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink mb-2">${spot.name}</h3>
+            <p class="text-xs text-gold font-medium mb-2">主な品種：${spot.cultivars}</p>
+            <p class="text-sm text-ink-muted leading-relaxed mb-5">${spot.desc}</p>
+          </div>
+          <a
+            href="${getGoogleMapsUrl(spot.mapQuery)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-washi border border-stone-300 text-xs font-medium text-ink hover:bg-moss hover:text-white hover:border-moss transition"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Googleマップで開く
+          </a>
+        </article>
+      `).join('');
+    }
+
+    function setupFilterGroup(containerId, key) {
+      const container = document.getElementById(containerId);
+      container.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-value]');
+        if (!btn) return;
+        container.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filters[key] = btn.dataset.value;
+        renderGrid();
+      });
+    }
+
+    setupFilterGroup('groupFilters', 'group');
+    setupFilterGroup('colorFilters', 'color');
+    setupFilterGroup('seasonFilters', 'season');
+
+    searchInput.addEventListener('input', e => {
+      filters.search = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !e.target.value);
+      renderGrid();
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      filters.search = '';
+      clearSearchBtn.classList.add('hidden');
+      renderGrid();
+    });
+
+    function resetAllFilters() {
+      filters = { search: '', group: 'すべて', color: 'すべて', season: 'すべて' };
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      ['groupFilters', 'colorFilters', 'seasonFilters'].forEach(id => {
+        document.getElementById(id).querySelectorAll('button').forEach(b => {
+          b.classList.toggle('active', b.dataset.value === 'すべて');
+        });
+      });
+      renderGrid();
+    }
+    document.getElementById('resetAllBtn').addEventListener('click', resetAllFilters);
+
+    // ==============================
+    // 詳細モーダル
+    // ==============================
+    const detailModal = document.getElementById('detailModal');
+    const modalContent = document.getElementById('modalContent');
+
+    function openModal(id) {
+      const item = tsubakiData.find(t => t.id === id);
+      if (!item) return;
+
+      modalContent.innerHTML = `
+        <div class="flex flex-col md:flex-row gap-6 items-center md:items-start mb-6">
+          <div class="w-44 h-44 sm:w-52 sm:h-52 shrink-0 rounded-2xl bg-white border border-stone-200 p-4 flex items-center justify-center shadow-inner">
+            ${generateTsubakiSVG(item)}
+          </div>
+          <div class="flex-1 text-center md:text-left">
+            <div class="flex flex-wrap justify-center md:justify-start gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${getRarityBadgeClass(item.rarity)}">${item.rarity}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-stone-200/80 text-ink text-xs font-medium">${item.category}</span>
+            </div>
+            <h2 id="modalTitle" class="font-serif text-3xl font-bold text-ink">${item.name}</h2>
+            <p class="text-sm text-ink-muted mt-1">${item.kana}</p>
+            <p class="text-xs italic text-stone-400 mb-3">${item.scientific}</p>
+
+            <div class="grid grid-cols-2 gap-2 text-xs bg-white p-3 rounded-xl border border-stone-200 mb-4 text-left">
+              <div><span class="text-ink-muted">花色：</span><strong class="text-ink">${item.colorLabel}</strong></div>
+              <div><span class="text-ink-muted">花形：</span><strong class="text-ink">${item.shape}</strong></div>
+              <div><span class="text-ink-muted">開花期：</span><strong class="text-ink">${item.season}（${item.seasonDetail}）</strong></div>
+              <div><span class="text-ink-muted">分類：</span><strong class="text-ink">${item.category}</strong></div>
+            </div>
+
+            <!-- 外部画像リンク -->
+            <div class="flex flex-wrap justify-center md:justify-start gap-2">
+              <a
+                href="${getGoogleImageUrl(item.name)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-crimson text-white text-xs font-medium hover:bg-crimson-deep transition shadow-sm"
+              >
+                🔍 Google画像検索で見る
+              </a>
+              <a
+                href="${getWikimediaUrl(item.wikiQuery)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white border border-stone-300 text-xs font-medium text-ink hover:border-crimson hover:text-crimson transition shadow-sm"
+              >
+                📷 Wikimedia Commons
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 名前の由来 -->
+        <div class="bg-white rounded-xl border border-stone-200 p-5 mb-4">
+          <h3 class="font-serif text-base font-bold text-crimson mb-2 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-crimson rounded-full"></span> 名前の由来
+          </h3>
+          <p class="text-sm text-ink-muted leading-relaxed">${item.origin}</p>
+        </div>
+
+        <!-- 花・しべ・歴史の特徴 -->
+        <div class="bg-white rounded-xl border border-stone-200 p-5 mb-4">
+          <h3 class="font-serif text-base font-bold text-moss mb-2 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-moss rounded-full"></span> 花・しべ・歴史の特徴
+          </h3>
+          <p class="text-sm text-ink-muted leading-relaxed mb-2.5">${item.features}</p>
+          <p class="text-xs text-ink-muted leading-relaxed pt-2.5 border-t border-stone-100"><strong>【歴史・背景】</strong>${item.history}</p>
+        </div>
+
+        <!-- 主な名所・見られる場所 -->
+        <div class="bg-white rounded-xl border border-stone-200 p-5">
+          <h3 class="font-serif text-base font-bold text-gold mb-3 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-gold rounded-full"></span> 主な名所・見られる場所
+          </h3>
+          <div class="space-y-2.5">
+            ${item.spots.map(spot => `
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl bg-washi border border-stone-200/80">
+                <span class="text-sm font-medium text-ink">📍 ${spot}</span>
+                <a
+                  href="${getGoogleMapsUrl(spot)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-stone-300 text-xs font-medium text-moss hover:bg-moss hover:text-white hover:border-moss transition shrink-0"
+                >
+                  Googleマップで開く ↗
+                </a>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      detailModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      detailModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+    detailModal.addEventListener('click', e => {
+      if (e.target === detailModal) closeModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) closeModal();
+    });
+
+    // ==============================
+    // 基礎知識タブ切り替え
+    // ==============================
+    function switchTab(target) {
+      ['diff', 'stamen', 'history'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== target);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === target
+          ? 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-crimson text-white shadow-sm transition'
+          : 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white text-ink border border-stone-200 hover:border-crimson transition';
+      });
+    }
+
+    // ==============================
+    // 初期描画
+    // ==============================
+    window.addEventListener('DOMContentLoaded', () => {
+      const heroItem = tsubakiData.find(t => t.id === 'kakureiso') || tsubakiData[0];
+      document.getElementById('hero-flower-preview').innerHTML = generateTsubakiSVG(heroItem);
+      renderGrid();
+      renderSpots();
+    });
+  </script>
+</body>
+</html>
